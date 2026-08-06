@@ -37,6 +37,25 @@
         <h3>Welcome Mama</h3>
         <p>This is my first full stack Django Project</p>
         <button class="btn btn-success">Explore Dashboard</button>
+        <h3 class="mt-4">Customers</h3>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.phone }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
     </div>
 </div>
     
