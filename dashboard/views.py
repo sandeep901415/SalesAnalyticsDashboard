@@ -1,7 +1,17 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from .models import Customer
+from .forms import CustomerForm
 
 def home(request):
     customers = Customer.objects.all()
+
+    if request.method == "POST":
+        form = CustomerForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("home")
+    else:
+        form = CustomerForm()
+
     
-    return render(request, "dashboard/home.html", {"customers": customers})
+    return render(request, "dashboard/home.html", {"customers": customers, "form": form,})

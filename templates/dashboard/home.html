@@ -37,6 +37,25 @@
         <h3>Welcome Mama</h3>
         <p>This is my first full stack Django Project</p>
         <button class="btn btn-success">Explore Dashboard</button>
+        <div class="card p-4 md-4">
+            <h3>Add New Customer</h3>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    {{ form.name.label_tag }}
+                    {{ form.name }}
+                </div>
+                <div class="mb-3">
+                    {{ form.email.label_tag }}
+                    {{ form.email }}
+                </div>
+                <div class="mb-3">
+                    {{ form.phone.label_tag }}
+                    {{ form.phone}}
+                </div>
+                <button type="submit" class="btn btn-primary">Add Customer</button>
+            </form>
+        </div>
         <h3 class="mt-4">Customers</h3>
         <table class="table table-bordered">
             <thead>
@@ -44,6 +63,7 @@
                     <th>Name</th>
                     <th>Email</th>
                     <th>Phone</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -52,6 +72,10 @@
                     <td>{{ customer.name }}</td>
                     <td>{{ customer.email }}</td>
                     <td>{{ customer.phone }}</td>
+                    <td>
+                        <a href="">Edit</a> |
+                        <a href="">Delete</a>
+                    </td>
                 </tr>
                 {% endfor %}
             </tbody>
