@@ -1,0 +1,17 @@
+{
+    "name": "SalesPro",
+    "short_name": "SalesPro",
+    "description": "Sales management and analytics dashboard",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#212529",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "/static/images/project_icon.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

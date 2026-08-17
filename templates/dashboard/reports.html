@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports - Sales Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            📊 Sales Dashboard
+        </a>
+
+        <a href="/" class="btn btn-outline-light">
+            Dashboard
+        </a>
+
+    </div>
+</nav>
+
+
+<div class="container">
+
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">📊 Sales Reports</h2>
+        <p class="text-muted mb-0">
+            View, search, and export your sales records.
+        </p>
+    </div>
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-6">
+            <div class="card bg-primary text-white shadow border-0 h-100">
+                <div class="card-body p-4 text-center">
+                    <div class="fs-2 mb-2">🛒</div>
+                    <h6 class="text-uppercase mb-2">Total Sales</h6>
+                    <h2 class="fw-bold mb-0">{{ total_sales }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card bg-success text-white shadow border-0 h-100">
+                <div class="card-body p-4 text-center">
+                    <div class="fs-2 mb-2">💰</div>
+                    <h6 class="text-uppercase mb-2">Total Revenue</h6>
+                    <h2 class="fw-bold mb-0">₹ {{ total_revenue }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow border-0">
+
+        <div class="card-body p-4">
+
+            <div class="mb-4">
+                <h4 class="fw-bold mb-1">📋 Sales Details</h4>
+                <p class="text-muted mb-0">
+                    Search and export your sales records.
+                </p>
+            </div>
+            <form method="GET" class="mb-4">
+
+                <div class="input-group">
+
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="🔍 Search by product or customer..."
+                        value="{{ search|default:'' }}"
+                    >
+
+                    <button type="submit" class="btn btn-primary px-4">
+                        🔍 Search
+                    </button>
+
+                    <a href="{% url 'reports' %}" class="btn btn-secondary px-4">
+                        Clear
+                    </a>
+
+                </div>
+
+            </form>
+
+            <div class="d-flex justify-content-end mb-4">
+                <a href="{% url 'export_sales_csv' %}{% if search %}?search={{ search }}{% endif %}" 
+                    class="btn btn-success px-4 py-2">
+                    📥 Export CSV
+                </a>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-0">
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+
+                            <thead class="table-dark">
+                                <tr>
+                                    <th class="px-4">Customer</th>
+                                    <th>Product</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for sale in sales %}
+
+                                <tr>
+                                    <td class="px-4 fw-semibold">
+                                        {{ sale.customer.name }}
+                                    </td>
+
+                                    <td>
+                                        {{ sale.product }}
+                                    </td>
+
+                                    <td class="fw-semibold">
+                                        ₹ {{ sale.amount }}
+                                    </td>
+
+                                    <td>
+                                        {{ sale.date }}
+                                    </td>
+                                </tr>
+
+                                {% empty %}
+
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted py-4">
+                                        No sales available.
+                                    </td>
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <nav class="mt-4 pb-3">
+                        <ul class="pagination justify-content-center">
+
+                            {% if sales.has_previous %}
+                            <li class="page-item">
+                                <a
+                                    class="page-link"
+                                    href="?page={{ sales.previous_page_number }}{% if search %}&search={{ search }}{% endif %}"
+                                    >
+                                    ← Previous
+                                </a>
+                            </li>
+                            {% endif %}
+
+                            <li class="page-item active">
+                                <span class="page-link px-4">
+                                    {{ sales.number }}
+                                </span>
+                            </li>
+
+                            {% if sales.has_next %}
+                            <li class="page-item">
+                                <a
+                                    class="page-link px-4"
+                                     href="?page={{ sales.next_page_number }}{% if search %}&search={{ search }}{% endif %}"
+                                    >
+                                     Next →
+                                </a>
+                            </li>
+                            {% endif %}
+
+                        </ul>
+                    </nav>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
